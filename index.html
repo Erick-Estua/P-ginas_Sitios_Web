@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partes de una Página Web - Guía Interactiva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #ff9e00;
+            --text: #333333;
+            --gray: #6c757d;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 20px rgba(0,0,0,0.08);
+            --radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,192C672,181,768,139,864,128C960,117,1056,139,1152,149.3C1248,160,1344,160,1392,160L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Main Content Styles */
+        main {
+            padding: 3rem 0;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent), var(--primary));
+            border-radius: 2px;
+        }
+        
+        h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem;
+        }
+        
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, rgba(67, 97, 238, 0.1) 0%, rgba(67, 97, 238, 0) 100%);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 1.5rem 0;
+        }
+        
+        /* Interactive Example Styles */
+        .interactive-example {
+            margin: 3rem 0;
+            position: relative;
+        }
+        
+        .example-container {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .example-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .example-logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .example-logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .example-nav {
+            display: flex;
+            list-style: none;
+        }
+        
+        .example-nav li {
+            margin-left: 1.5rem;
+        }
+        
+        .example-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        .example-nav a:hover {
+            opacity: 0.8;
+        }
+        
+        .example-main {
+            display: flex;
+            min-height: 400px;
+        }
+        
+        .example-sidebar {
+            width: 25%;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-right: 1px solid #e9ecef;
+        }
+        
+        .example-sidebar h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .example-sidebar ul {
+            list-style: none;
+        }
+        
+        .example-sidebar li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .example-sidebar a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .example-sidebar a:hover {
+            color: var(--primary);
+        }
+        
+        .example-content {
+            width: 75%;
+            padding: 2rem;
+        }
+        
+        .example-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .example-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.2rem;
+            transition: transform 0.3s;
+        }
+        
+        .example-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .example-card h4 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .example-footer {
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        /* Annotation Styles */
+        .annotations {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .annotation {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 200px;
+            z-index: 10;
+            pointer-events: auto;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .annotation:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+        
+        .annotation::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+        
+        .annotation-header {
+            top: 20px;
+            right: 20px;
+        }
+        
+        .annotation-header::after {
+            top: 100%;
+            left: 20px;
+            border-width: 10px 10px 0 10px;
+            border-color: var(--accent) transparent transparent transparent;
+        }
+        
+        .annotation-nav {
+            top: 100px;
+            right: 20px;
+        }
+        
+        .annotation-nav::after {
+            top: 100%;
+            left: 20px;
+            border-width: 10px 10px 0 10px;
+            border-color: var(--accent) transparent transparent transparent;
+        }
+        
+        .annotation-sidebar {
+            top: 200px;
+            left: 20px;
+        }
+        
+        .annotation-sidebar::after {
+            top: 20px;
+            right: 100%;
+            border-width: 10px 10px 10px 0;
+            border-color: transparent var(--accent) transparent transparent;
+        }
+        
+        .annotation-content {
+            bottom: 100px;
+            left: 40%;
+        }
+        
+        .annotation-content::after {
+            top: -20px;
+            left: 20px;
+            border-width: 0 10px 10px 10px;
+            border-color: transparent transparent var(--accent) transparent;
+        }
+        
+        .annotation-footer {
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .annotation-footer::after {
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 0 10px 10px 10px;
+            border-color: transparent transparent var(--accent) transparent;
+        }
+        
+        /* Parts Explanation */
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .part-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .part-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .part-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .part-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--secondary);
+        }
+        
+        /* Interactive Elements */
+        .interactive-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .tab-container {
+            margin-top: 1.5rem;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .tab {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 0 0 var(--radius) var(--radius);
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Quiz Styles */
+        .quiz-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .question {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        
+        .option {
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+        }
+        
+        .option.selected {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(67, 97, 238, 0.4);
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+            box-shadow: 0 4px 10px rgba(247, 37, 133, 0.3);
+        }
+        
+        .btn-accent:hover {
+            background: #e01a6f;
+            box-shadow: 0 6px 15px rgba(247, 37, 133, 0.4);
+        }
+        
+        /* Footer Styles */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #adb5bd;
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .example-main {
+                flex-direction: column;
+            }
+            
+            .example-sidebar, .example-content {
+                width: 100%;
+            }
+            
+            .example-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .example-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .annotation {
+                max-width: 150px;
+                font-size: 0.8rem;
+                padding: 0.5rem 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>Partes de una Página Web</h1>
+                <p class="subtitle">Una guía interactiva para estudiantes de secundaria</p>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section class="card">
+            <h2>¿Qué es una Página Web?</h2>
+            <p>Una <strong>página web</strong> es un documento digital que puede ser visualizado en un navegador de Internet. Piensa en ella como una página de un libro, pero con contenido interactivo como texto, imágenes, videos y enlaces.</p>
+            
+            <div class="highlight">
+                <p>💡 <strong>Analogía útil:</strong> Si un <strong>sitio web</strong> es como un libro completo (por ejemplo, "Harry Potter"), cada <strong>página web</strong> sería un capítulo de ese libro.</p>
+            </div>
+            
+            <p>Las páginas web están escritas en lenguajes de programación como HTML (estructura), CSS (diseño) y JavaScript (interactividad).</p>
+        </section>
+        
+        <section class="card">
+            <h2>Ejemplo Interactivo: Partes de una Página Web</h2>
+            <p>A continuación, veremos un ejemplo de una página web ficticia para la "Escuela Secundaria Innovación". Haz clic en cada etiqueta para aprender sobre las diferentes partes de una página web:</p>
+            
+            <div class="interactive-example">
+                <div class="example-container">
+                    <div class="example-header">
+                        <div class="example-logo">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Escuela Innovación</span>
+                        </div>
+                        <ul class="example-nav">
+                            <li><a href="#">Inicio</a></li>
+                            <li><a href="#">Acerca de</a></li>
+                            <li><a href="#">Programas</a></li>
+                            <li><a href="#">Noticias</a></li>
+                            <li><a href="#">Contacto</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-main">
+                        <div class="example-sidebar">
+                            <h4>Menú Rápido</h4>
+                            <ul>
+                                <li><a href="#">Calendario Escolar</a></li>
+                                <li><a href="#">Tareas y Proyectos</a></li>
+                                <li><a href="#">Recursos Estudiantiles</a></li>
+                                <li><a href="#">Actividades Extracurriculares</a></li>
+                                <li><a href="#">Biblioteca Virtual</a></li>
+                            </ul>
+                            
+                            <h4 style="margin-top: 2rem;">Eventos Próximos</h4>
+                            <ul>
+                                <li><strong>15 Oct:</strong> Feria de Ciencias</li>
+                                <li><strong>22 Oct:</strong> Día Deportivo</li>
+                                <li><strong>30 Oct:</strong> Entrega de Calificaciones</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="example-content">
+                            <h2>Bienvenidos a la Escuela Innovación</h2>
+                            <p>Somos una institución educativa comprometida con la excelencia académica y el desarrollo integral de nuestros estudiantes.</p>
+                            
+                            <div class="example-grid">
+                                <div class="example-card">
+                                    <h4>Nuevo Laboratorio de Tecnología</h4>
+                                    <p>Hemos inaugurado un moderno laboratorio equipado con las últimas tecnologías para el aprendizaje.</p>
+                                </div>
+                                <div class="example-card">
+                                    <h4>Resultados de Olimpiadas Matemáticas</h4>
+                                    <p>Nuestros estudiantes obtuvieron medallas en las olimpiadas regionales de matemáticas.</p>
+                                </div>
+                                <div class="example-card">
+                                    <h4>Programa de Intercambio Internacional</h4>
+                                    <p>Abiertas las inscripciones para el programa de intercambio con escuelas en el extranjero.</p>
+                                </div>
+                                <div class="example-card">
+                                    <h4>Convocatoria para Club de Robótica</h4>
+                                    <p>Invitamos a todos los estudiantes interesados en robótica a unirse a nuestro club.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="example-footer">
+                        <p>Escuela Innovación • Dirección: Calle Conocimiento 123 • Teléfono: (555) 123-4567 • Email: info@escuelainnovacion.edu</p>
+                        <p>Síguenos en: 
+                            <a href="#" style="color: #4cc9f0; margin: 0 10px;"><i class="fab fa-facebook"></i></a>
+                            <a href="#" style="color: #4cc9f0; margin: 0 10px;"><i class="fab fa-twitter"></i></a>
+                            <a href="#" style="color: #4cc9f0; margin: 0 10px;"><i class="fab fa-instagram"></i></a>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="annotations">
+                    <div class="annotation annotation-header" data-info="header">
+                        <i class="fas fa-heading"></i> Encabezado
+                    </div>
+                    <div class="annotation annotation-nav" data-info="nav">
+                        <i class="fas fa-bars"></i> Menú de Navegación
+                    </div>
+                    <div class="annotation annotation-sidebar" data-info="sidebar">
+                        <i class="fas fa-columns"></i> Barra Lateral
+                    </div>
+                    <div class="annotation annotation-content" data-info="content">
+                        <i class="fas fa-file-alt"></i> Contenido Principal
+                    </div>
+                    <div class="annotation annotation-footer" data-info="footer">
+                        <i class="fas fa-shoe-prints"></i> Pie de Página
+                    </div>
+                </div>
+            </div>
+            
+            <div id="annotation-info" class="highlight" style="display: none;">
+                <h3 id="info-title">Parte de la Página Web</h3>
+                <p id="info-description">Selecciona una de las etiquetas en el ejemplo para aprender sobre esa parte de la página web.</p>
+            </div>
+        </section>
+        
+        <section class="card">
+            <h2>Partes Principales de una Página Web</h2>
+            <p>Ahora que hemos visto un ejemplo, exploremos cada parte en detalle:</p>
+            
+            <div class="parts-grid">
+                <div class="part-card">
+                    <div class="part-icon">
+                        <i class="fas fa-heading"></i>
+                    </div>
+                    <h4>Encabezado (Header)</h4>
+                    <p>Es la parte superior de la página que generalmente contiene el logo, nombre del sitio y el menú principal de navegación.</p>
+                </div>
+                
+                <div class="part-card">
+                    <div class="part-icon">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                    <h4>Menú de Navegación</h4>
+                    <p>Conjunto de enlaces que permiten moverse entre las diferentes secciones del sitio web. Es como el índice de un libro.</p>
+                </div>
+                
+                <div class="part-card">
+                    <div class="part-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h4>Contenido Principal</h4>
+                    <p>La sección central donde se encuentra la información más importante de la página: textos, imágenes, videos, etc.</p>
+                </div>
+                
+                <div class="part-card">
+                    <div class="part-icon">
+                        <i class="fas fa-columns"></i>
+                    </div>
+                    <h4>Barra Lateral (Sidebar)</h4>
+                    <p>Área complementaria al contenido principal que muestra información adicional, enlaces relacionados o widgets.</p>
+                </div>
+                
+                <div class="part-card">
+                    <div class="part-icon">
+                        <i class="fas fa-shoe-prints"></i>
+                    </div>
+                    <h4>Pie de Página (Footer)</h4>
+                    <p>La parte inferior que contiene información de contacto, enlaces legales, mapa del sitio y redes sociales.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card">
+            <h2>Diferencia entre Página Web y Sitio Web</h2>
+            
+            <div class="interactive-section">
+                <div class="tabs">
+                    <div class="tab active" data-tab="page">Página Web</div>
+                    <div class="tab" data-tab="site">Sitio Web</div>
+                    <div class="tab" data-tab="difference">Diferencia</div>
+                </div>
+                
+                <div class="tab-content active" id="page-content">
+                    <h3>¿Qué es una Página Web?</h3>
+                    <p>Una <strong>página web</strong> es un documento individual que forma parte de un sitio web. Por ejemplo, la página de "Contacto" o "Acerca de" en un sitio.</p>
+                    <p>Características:</p>
+                    <ul>
+                        <li>Documento individual con una URL específica</li>
+                        <li>Contiene contenido sobre un tema particular</li>
+                        <li>Puede incluir texto, imágenes, videos y enlaces</li>
+                        <li>Es la unidad básica de un sitio web</li>
+                    </ul>
+                </div>
+                
+                <div class="tab-content" id="site-content">
+                    <h3>¿Qué es un Sitio Web?</h3>
+                    <p>Un <strong>sitio web</strong> es una colección de páginas web relacionadas entre sí y alojadas bajo un mismo dominio. Por ejemplo, todo el contenido de "escuelainnovacion.edu".</p>
+                    <p>Características:</p>
+                    <ul>
+                        <li>Conjunto de páginas web interconectadas</li>
+                        <li>Tiene un dominio único (ej: miescuela.com)</li>
+                        <li>Comparten diseño y estructura coherente</li>
+                        <li>Puede contener desde una hasta miles de páginas</li>
+                    </ul>
+                </div>
+                
+                <div class="tab-content" id="difference-content">
+                    <h3>La Diferencia Clave</h3>
+                    <p>La relación entre página web y sitio web es similar a la relación entre una <strong>página</strong> y un <strong>libro</strong> completo.</p>
+                    
+                    <div class="highlight">
+                        <p><strong>Ejemplo:</strong> El sitio web de Netflix contiene muchas páginas web: la página principal, páginas de películas específicas, página de tu perfil, etc.</p>
+                    </div>
+                    
+                    <p>Cuando visitas un sitio web, generalmente comienzas en la página de inicio (homepage) y luego navegas a otras páginas del mismo sitio.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="quiz-container">
+            <h2>¿Cuánto has aprendido?</h2>
+            <p>Responde estas preguntas para poner a prueba tus conocimientos:</p>
+            
+            <div class="question">
+                <p><strong>1. ¿Cuál de estas es la definición correcta de una página web?</strong></p>
+                <div class="options">
+                    <div class="option">a) Un programa para navegar por Internet</div>
+                    <div class="option correct">b) Un documento individual que forma parte de un sitio web</div>
+                    <div class="option">c) Un dispositivo para conectarse a Internet</div>
+                    <div class="option">d) Un tipo de red social</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p><strong>2. ¿Qué parte de una página web generalmente contiene el menú de navegación?</strong></p>
+                <div class="options">
+                    <div class="option">a) El pie de página</div>
+                    <div class="option">b) La barra lateral</div>
+                    <div class="option correct">c) El encabezado</div>
+                    <div class="option">d) El contenido principal</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p><strong>3. La relación entre página web y sitio web es similar a:</strong></p>
+                <div class="options">
+                    <div class="option">a) Una aplicación y un teléfono</div>
+                    <div class="option correct">b) Una página y un libro</div>
+                    <div class="option">c) Un alimento y una receta</div>
+                    <div class="option">d) Una canción y un instrumento</div>
+                </div>
+            </div>
+            
+            <button class="btn btn-accent" id="check-answers">Verificar Respuestas</button>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Acerca de esta Guía</h3>
+                    <p>Esta página fue creada para ayudar a estudiantes de secundaria a comprender las partes fundamentales de una página web y un sitio web.</p>
+                    <p>El contenido está adaptado para jóvenes de 14 años con ejemplos claros y lenguaje accesible.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces de Interés</h3>
+                    <a href="#">Cómo crear tu primera página web</a>
+                    <a href="#">Recursos para aprender HTML y CSS</a>
+                    <a href="#">Herramientas gratuitas para diseño web</a>
+                    <a href="#">Ejemplos de sitios web educativos</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>¿Te gustó esta guía?</h3>
+                    <p>Comparte con tus compañeros y profesores para ayudar a más estudiantes a aprender sobre tecnología web.</p>
+                    <button class="btn" style="margin-top: 10px;">Compartir esta Página</button>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Guía Educativa sobre Páginas Web. Diseñada para estudiantes de secundaria.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Annotation functionality
+        const annotations = document.querySelectorAll('.annotation');
+        const infoBox = document.getElementById('annotation-info');
+        const infoTitle = document.getElementById('info-title');
+        const infoDescription = document.getElementById('info-description');
+        
+        const annotationInfo = {
+            header: {
+                title: "Encabezado (Header)",
+                description: "El encabezado es la parte superior de una página web. Suele contener el logo de la empresa o institución, el nombre del sitio y a veces un menú de navegación básico. Es lo primero que ven los usuarios al cargar la página."
+            },
+            nav: {
+                title: "Menú de Navegación",
+                description: "El menú de navegación contiene enlaces a las secciones principales del sitio web. Funciona como un índice que permite a los usuarios moverse fácilmente entre diferentes páginas del mismo sitio. Puede estar ubicado en la parte superior, lateral o inferior de la página."
+            },
+            sidebar: {
+                title: "Barra Lateral (Sidebar)",
+                description: "La barra lateral es un área complementaria al contenido principal. Suele contener enlaces relacionados, widgets, información adicional o publicidad. No todas las páginas web tienen barra lateral, pero es común en blogs y sitios de noticias."
+            },
+            content: {
+                title: "Contenido Principal",
+                description: "El contenido principal es la sección más importante de la página, donde se encuentra la información central que el usuario busca. Puede incluir texto, imágenes, videos, tablas, formularios y cualquier otro elemento que transmita el mensaje principal."
+            },
+            footer: {
+                title: "Pie de Página (Footer)",
+                description: "El pie de página se encuentra en la parte inferior de la página web. Generalmente contiene información de contacto, enlaces a redes sociales, mapa del sitio, políticas de privacidad y otros enlaces legales. Es lo último que ven los usuarios al desplazarse hacia abajo."
+            }
+        };
+        
+        annotations.forEach(annotation => {
+            annotation.addEventListener('click', function() {
+                const infoType = this.getAttribute('data-info');
+                
+                infoTitle.textContent = annotationInfo[infoType].title;
+                infoDescription.textContent = annotationInfo[infoType].description;
+                
+                infoBox.style.display = 'block';
+                
+                // Reset all annotations
+                annotations.forEach(ann => {
+                    ann.style.background = 'rgba(255, 255, 255, 0.95)';
+                    ann.style.color = 'var(--accent)';
+                });
+                
+                // Highlight selected annotation
+                this.style.background = 'var(--accent)';
+                this.style.color = 'white';
+            });
+        });
+        
+        // Tabs functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(`${tabId}-content`).classList.add('active');
+            });
+        });
+        
+        // Quiz functionality
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from all options in this question
+                this.parentNode.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked option
+                this.classList.add('selected');
+            });
+        });
+        
+        document.getElementById('check-answers').addEventListener('click', function() {
+            let correctCount = 0;
+            let totalQuestions = 3;
+            
+            // Check each question
+            document.querySelectorAll('.question').forEach(question => {
+                const selectedOption = question.querySelector('.option.selected');
+                if (selectedOption && selectedOption.classList.contains('correct')) {
+                    correctCount++;
+                    selectedOption.style.background = '#d4edda';
+                    selectedOption.style.color = '#155724';
+                } else if (selectedOption) {
+                    selectedOption.style.background = '#f8d7da';
+                    selectedOption.style.color = '#721c24';
+                }
+            });
+            
+            // Show results
+            alert(`Obtuviste ${correctCount} de ${totalQuestions} respuestas correctas.`);
+        });
+        
+        // Mark correct answers (this would normally be done server-side)
+        document.querySelectorAll('.correct').forEach(correctOption => {
+            correctOption.innerHTML += ' <i class="fas fa-check" style="float: right;"></i>';
+        });
+    </script>
+</body>
+</html>
